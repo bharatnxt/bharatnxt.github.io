@@ -1,225 +1,2214 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bharat NXT | Sameer Khan — Founder & CEO | Global Corporate Identity</title>
-    <meta name="description" content="Official corporate flagship of Bharat NXT, led by Founder & CEO Sameer Khan. A globally positioned, GST-registered enterprise built on integrity, discipline, and timeless trust.">
+    <title>Bharat NXT | Sameer Khan — Founder &amp; CEO | Global Corporate Identity</title>
+    <meta name="description" content="Official corporate flagship of Bharat NXT, led by Founder & CEO Sameer Khan. A globally positioned, GST-registered enterprise built on resilience, integrity, and international standards.">
 
-    <!-- Luxury High-Readability Fonts: Playfair Display (for 'Bharat'), Montserrat (for 'NXT'), Plus Jakarta Sans, JetBrains Mono -->
+    <!-- Google Fonts: Playfair Display ('Bharat'), Montserrat ('NXT'), Plus Jakarta Sans, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        ivory: '#FAF7F0',
-                        porcelain: '#F4EFE4',
-                        alabaster: '#FFFFFF',
-                        charcoal: '#181716',
-                        graphite: '#3D3A35',
-                        muted: '#6B655B',
-                        gold: '#A88238',
-                        goldBright: '#C99B3B',
-                        goldSoft: '#F3EBDD',
-                        hairline: '#E6DEC8',
-                        obsidian: '#151413'
-                    },
-                    fontFamily: {
-                        playfair: ['"Playfair Display"', 'Georgia', 'serif'],
-                        montserrat: ['"Montserrat"', 'sans-serif'],
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-        /* High-Readability Royal Ivory & Brushed Gold Theme */
+        /* ==========================================================================
+           1. DESIGN TOKENS & RESET (100% Self-Contained, Zero External CSS Dependencies)
+           ========================================================================== */
+        :root {
+            --bg-ivory: #FAF7F0;
+            --bg-porcelain: #F3EDE0;
+            --bg-white: #FFFFFF;
+            --ink-obsidian: #181716;
+            --ink-charcoal: #33302B;
+            --ink-muted: #666056;
+            --gold-primary: #A88238;
+            --gold-bright: #D4AF5A;
+            --gold-light: #F7E199;
+            --gold-dark: #9C7528;
+            --gold-soft: #F4ECDC;
+            --border-gold: #D8C39E;
+            --border-subtle: #E6DEC8;
+            --shadow-card: 0 14px 34px -12px rgba(24, 23, 22, 0.08);
+            --shadow-vip: 0 24px 50px -12px rgba(24, 23, 22, 0.28);
+            --radius-lg: 20px;
+            --radius-xl: 26px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
         body {
-            background-color: #FAF7F0;
-            color: #181716;
+            background-color: var(--bg-ivory);
+            color: var(--ink-charcoal);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.65;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Signature Drop Shadow matching the uploaded Bharat NXT logo */
-        .logo-wordmark-shadow {
-            text-shadow: 0 3px 8px rgba(24, 23, 22, 0.14);
+        /* Ensure all sections and cards are 100% visible immediately on all devices */
+        section, article, header, footer, .card, .vip-wrapper {
+            opacity: 1 !important;
+            visibility: visible !important;
         }
 
-        .logo-submark-shadow {
-            text-shadow: 0 2px 6px rgba(168, 130, 56, 0.16);
+        a {
+            color: inherit;
+            text-decoration: none;
         }
 
-        /* Clean Luxury Card Elevation */
-        .royal-card {
-            background-color: #FFFFFF;
-            border: 1px solid #E6DEC8;
-            box-shadow: 0 12px 32px -12px rgba(24, 23, 22, 0.08);
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-        }
-
-        .royal-card:hover {
-            border-color: #C99B3B;
-            box-shadow: 0 18px 40px -14px rgba(168, 130, 56, 0.16);
-        }
-
-        /* Subtle Architectural Linen Texture */
-        .ivory-pattern {
-            background-image: radial-gradient(#DFD5BE 0.85px, transparent 0.85px);
-            background-size: 28px 28px;
-        }
-
-        /* 3D Interactive VIP Card Flip Mechanics */
-        .vip-perspective {
-            perspective: 1400px;
-        }
-
-        .vip-card-inner {
-            position: relative;
-            width: 100%;
-            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-            transform-style: preserve-3d;
+        button {
+            font-family: inherit;
             cursor: pointer;
+            border: none;
+            background: none;
         }
 
-        .vip-card-inner.is-flipped {
-            transform: rotateY(180deg);
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px;
         }
 
-        .vip-card-face {
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
+        /* ==========================================================================
+           2. EXACT BRAND LOGO LOCKUP ('Bharat' Serif + 'NXT' Wide Gold + 5-Petal Lotus)
+           ========================================================================== */
+        .brand-lockup {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
         }
 
-        .vip-card-back {
-            transform: rotateY(180deg);
+        .brand-lotus {
+            display: block;
+            filter: drop-shadow(0 3px 5px rgba(24, 23, 22, 0.18));
         }
 
-        /* Scroll Reveal Animation */
-        .reveal-item {
-            opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.65s ease, transform 0.65s ease;
+        .brand-wordmark {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            color: var(--ink-obsidian);
+            line-height: 0.98;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 6px rgba(24, 23, 22, 0.12);
         }
 
-        .reveal-item.is-visible {
-            opacity: 1;
-            transform: translateY(0);
+        .brand-submark {
+            font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            line-height: 1;
+            letter-spacing: 0.34em;
+            padding-left: 0.34em;
+        }
+
+        /* ==========================================================================
+           3. TOP EXECUTIVE VERIFICATION BAR
+           ========================================================================== */
+        .top-bar {
+            background-color: var(--ink-obsidian);
+            color: var(--bg-ivory);
+            border-bottom: 1px solid rgba(212, 175, 90, 0.35);
+            padding: 10px 16px;
+            font-size: 12px;
+        }
+
+        .top-bar-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .top-status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: #FAF7F0;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #22C55E;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+            flex-shrink: 0;
+        }
+
+        .top-credentials {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            color: var(--gold-light);
+            letter-spacing: 0.03em;
+        }
+
+        @media (max-width: 720px) {
+            .top-bar-inner {
+                flex-direction: column;
+                justify-content: center;
+            }
+        }
+
+        /* ==========================================================================
+           4. STICKY NAVIGATION HEADER & MOBILE DRAWER
+           ========================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: rgba(250, 247, 240, 0.96);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            gap: 16px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink-charcoal);
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 0.04em;
+            border-radius: 14px;
+            padding: 12px 20px;
+            transition: all 0.22s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--ink-obsidian);
+            color: #FFFFFF;
+            border: 1px solid var(--ink-obsidian);
+            box-shadow: 0 8px 20px -6px rgba(24, 23, 22, 0.28);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--gold-primary);
+            border-color: var(--gold-primary);
+            color: #FFFFFF;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #D4AF5A 0%, #A88238 100%);
+            color: #181716;
+            border: 1px solid #9C7528;
+            box-shadow: 0 8px 20px -6px rgba(168, 130, 56, 0.35);
+        }
+
+        .btn-gold:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background-color: var(--bg-white);
+            color: var(--ink-obsidian);
+            border: 1.5px solid var(--border-gold);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--gold-soft);
+            border-color: var(--gold-primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background-color: var(--bg-white);
+            border: 1.5px solid var(--border-gold);
+            color: var(--ink-obsidian);
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .mobile-drawer {
+            display: none;
+            background-color: var(--bg-white);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 14px 20px 22px;
+        }
+
+        .mobile-drawer.is-open {
+            display: block;
+        }
+
+        .mobile-drawer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mobile-drawer-links a {
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--ink-obsidian);
+            background-color: var(--bg-ivory);
+        }
+
+        .mobile-drawer-links a:hover {
+            background-color: var(--gold-soft);
+            color: var(--gold-primary);
+        }
+
+        @media (max-width: 960px) {
+            .nav-links, .header-actions {
+                display: none;
+            }
+            .mobile-toggle {
+                display: inline-flex;
+            }
+        }
+
+        /* ==========================================================================
+           5. HERO SECTION
+           ========================================================================== */
+        .hero-section {
+            position: relative;
+            padding: 64px 0 76px;
+            background:
+                radial-gradient(circle at 50% 18%, rgba(212, 175, 90, 0.16) 0%, rgba(250, 247, 240, 0) 58%),
+                var(--bg-ivory);
+            border-bottom: 1px solid var(--border-subtle);
+            text-align: center;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border-radius: 999px;
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-gold);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink-obsidian);
+            margin-bottom: 32px;
+            box-shadow: 0 4px 14px rgba(24, 23, 22, 0.05);
+        }
+
+        .hero-logo-box {
+            margin-bottom: 30px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: clamp(32px, 5vw, 54px);
+            color: var(--ink-obsidian);
+            line-height: 1.15;
+            max-width: 820px;
+            margin: 0 auto 20px;
+        }
+
+        .hero-title span {
+            color: var(--gold-primary);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(16px, 2vw, 18.5px);
+            color: var(--ink-charcoal);
+            max-width: 720px;
+            margin: 0 auto 36px;
+            line-height: 1.75;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 52px;
+        }
+
+        .hero-cta-group .btn {
+            padding: 15px 28px;
+            font-size: 14px;
+        }
+
+        /* Trust Strip */
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            text-align: left;
+        }
+
+        .trust-item {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .trust-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gold-primary);
+            margin-bottom: 6px;
+        }
+
+        .trust-value {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            color: var(--ink-obsidian);
+            line-height: 1.3;
+        }
+
+        .trust-value-mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--ink-obsidian);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .copy-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background-color: var(--gold-soft);
+            color: var(--gold-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid var(--border-gold);
+            transition: all 0.2s ease;
+        }
+
+        .copy-chip:hover {
+            background-color: var(--gold-primary);
+            color: #FFFFFF;
+        }
+
+        @media (max-width: 960px) {
+            .trust-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 540px) {
+            .trust-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-cta-group .btn {
+                width: 100%;
+            }
+        }
+
+        /* ==========================================================================
+           6. SHARED SECTION HEADINGS & CARDS
+           ========================================================================== */
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .section-white {
+            background-color: var(--bg-white);
+        }
+
+        .section-ivory {
+            background-color: var(--bg-ivory);
+        }
+
+        .section-porcelain {
+            background-color: var(--bg-porcelain);
+        }
+
+        .section-header {
+            max-width: 740px;
+            margin: 0 auto 52px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background-color: var(--gold-soft);
+            border: 1px solid var(--border-gold);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--gold-primary);
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: clamp(28px, 4vw, 42px);
+            color: var(--ink-obsidian);
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .section-desc {
+            font-size: 16.5px;
+            color: var(--ink-charcoal);
+            line-height: 1.75;
+        }
+
+        .card {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-xl);
+            padding: 30px;
+            box-shadow: var(--shadow-card);
+        }
+
+        /* ==========================================================================
+           7. CEO JOURNEY & STRUGGLE SECTION
+           ========================================================================== */
+        .journey-layout {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .ceo-badge-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 22px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .ceo-monogram {
+            width: 62px;
+            height: 62px;
+            border-radius: 18px;
+            background-color: var(--ink-obsidian);
+            color: var(--gold-light);
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1.5px solid var(--gold-bright);
+        }
+
+        .ceo-name {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: 26px;
+            color: var(--ink-obsidian);
+            line-height: 1.15;
+        }
+
+        .ceo-role {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--gold-primary);
+            margin-top: 4px;
+        }
+
+        .narrative-text p {
+            font-size: 16px;
+            color: var(--ink-charcoal);
+            margin-bottom: 16px;
+            line-height: 1.8;
+        }
+
+        .narrative-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .ceo-quote-box {
+            margin-top: 24px;
+            padding: 22px 24px;
+            border-radius: 18px;
+            background-color: var(--bg-ivory);
+            border-left: 4px solid var(--gold-primary);
+        }
+
+        .ceo-quote-text {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 18px;
+            color: var(--ink-obsidian);
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .ceo-quote-author {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gold-primary);
+        }
+
+        .milestone-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .milestone-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            padding: 26px;
+        }
+
+        .milestone-num {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background-color: var(--ink-obsidian);
+            color: var(--gold-light);
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .milestone-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--ink-obsidian);
+            margin-bottom: 6px;
+        }
+
+        .milestone-desc {
+            font-size: 15px;
+            color: var(--ink-charcoal);
+            line-height: 1.68;
+        }
+
+        @media (max-width: 900px) {
+            .journey-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==========================================================================
+           8. FOUR CORE PILLARS GRID
+           ========================================================================== */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .pillar-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .pillar-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gold-primary);
+            letter-spacing: 0.08em;
+        }
+
+        .pillar-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background-color: var(--gold-soft);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pillar-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: 22px;
+            color: var(--ink-obsidian);
+            margin-bottom: 10px;
+        }
+
+        .pillar-text {
+            font-size: 15.5px;
+            color: var(--ink-charcoal);
+            line-height: 1.72;
+        }
+
+        @media (max-width: 768px) {
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==========================================================================
+           9. INTERACTIVE VIP CARD & DOWNLOAD STUDIO
+           ========================================================================== */
+        .vip-studio-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .vip-card-container {
+            max-width: 560px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .vip-card-surface {
+            border-radius: 26px;
+            padding: 30px;
+            border: 2px solid var(--gold-bright);
+            box-shadow: var(--shadow-vip);
+            min-height: 335px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease;
+        }
+
+        /* Front Face: Deep Obsidian & Brushed Gold */
+        .vip-front {
+            background: linear-gradient(145deg, #1E1C1A 0%, #141312 58%, #221E18 100%);
+            color: #FAF7F0;
+        }
+
+        .vip-front .brand-wordmark {
+            color: #FFFFFF;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .vip-front .brand-submark {
+            color: var(--gold-light);
+        }
+
+        /* Back Face: Royal Ivory & Gold */
+        .vip-back {
+            display: none;
+            background: linear-gradient(145deg, #FAF7F0 0%, #FFFFFF 55%, #F3EBDD 100%);
+            color: var(--ink-obsidian);
+        }
+
+        .vip-card-surface.show-back .vip-front-content {
+            display: none;
+        }
+
+        .vip-card-surface.show-back {
+            background: linear-gradient(145deg, #FAF7F0 0%, #FFFFFF 55%, #F3EBDD 100%);
+            color: var(--ink-obsidian);
+        }
+
+        .vip-card-surface.show-back .vip-back-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            min-height: 275px;
+        }
+
+        .vip-front-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            min-height: 275px;
+        }
+
+        .vip-back-content {
+            display: none;
+        }
+
+        .vip-top-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .vip-pill-dark {
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(247, 225, 153, 0.14);
+            border: 1px solid rgba(247, 225, 153, 0.45);
+            color: var(--gold-light);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+        }
+
+        .vip-pill-light {
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--ink-obsidian);
+            color: var(--gold-light);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+        }
+
+        .vip-mid {
+            margin: 26px 0;
+        }
+
+        .vip-ceo-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--gold-light);
+            margin-bottom: 6px;
+        }
+
+        .vip-ceo-name {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: clamp(28px, 4vw, 38px);
+            color: #FFFFFF;
+            line-height: 1.1;
+        }
+
+        .vip-gold-rule {
+            width: 72px;
+            height: 3px;
+            background: linear-gradient(90deg, #F7E199, #A88238);
+            border-radius: 2px;
+            margin-top: 14px;
+        }
+
+        .vip-bottom-row {
+            padding-top: 16px;
+            border-top: 1px solid rgba(212, 175, 90, 0.3);
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .vip-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12.5px;
+            color: #E8E2D5;
+            line-height: 1.65;
+        }
+
+        .vip-meta strong {
+            color: var(--gold-light);
+        }
+
+        .vip-address-block {
+            margin-bottom: 14px;
+        }
+
+        .vip-address-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--gold-primary);
+            margin-bottom: 3px;
+        }
+
+        .vip-address-text {
+            font-size: 13.5px;
+            color: var(--ink-obsidian);
+            font-weight: 500;
+            line-height: 1.45;
+        }
+
+        .vip-toggle-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .vip-tab-btn {
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            border: 1.5px solid var(--border-gold);
+            background-color: var(--bg-white);
+            color: var(--ink-obsidian);
+            transition: all 0.2s ease;
+        }
+
+        .vip-tab-btn.active {
+            background-color: var(--ink-obsidian);
+            color: var(--gold-light);
+            border-color: var(--ink-obsidian);
+        }
+
+        .download-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 22px 0;
+        }
+
+        .download-actions .btn {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 14px;
+        }
+
+        .checklist {
+            list-style: none;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 16px;
+            font-size: 13px;
+            color: var(--ink-muted);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        @media (max-width: 920px) {
+            .vip-studio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==========================================================================
+           10. OFFICES & DIRECT EXECUTIVE DESK
+           ========================================================================== */
+        .offices-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .office-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .office-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: 21px;
+            color: var(--ink-obsidian);
+            margin-bottom: 8px;
+        }
+
+        .office-address {
+            font-size: 15.5px;
+            color: var(--ink-charcoal);
+            line-height: 1.7;
+        }
+
+        .contact-channels {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .channel-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .channel-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .channel-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--ink-obsidian);
+            word-break: break-all;
+        }
+
+        @media (max-width: 768px) {
+            .offices-grid, .contact-channels {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==========================================================================
+           11. EXECUTIVE FOOTER
+           ========================================================================== */
+        .site-footer {
+            background-color: var(--bg-ivory);
+            padding: 48px 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-meta {
+            text-align: right;
+            font-size: 14px;
+            color: var(--ink-charcoal);
+        }
+
+        .footer-meta p + p {
+            margin-top: 6px;
+            font-size: 13px;
+            color: var(--ink-muted);
+        }
+
+        @media (max-width: 680px) {
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-meta {
+                text-align: center;
+            }
+        }
+
+        /* ==========================================================================
+           12. VIP CARD PREVIEW MODAL & TOAST NOTIFICATION
+           ========================================================================== */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background-color: rgba(24, 23, 22, 0.78);
+            backdrop-filter: blur(6px);
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-backdrop.is-open {
+            display: flex;
+        }
+
+        .modal-box {
+            background-color: var(--bg-white);
+            border: 2px solid var(--gold-bright);
+            border-radius: 24px;
+            max-width: 640px;
+            width: 100%;
+            padding: 24px;
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .modal-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--ink-obsidian);
+        }
+
+        .modal-preview-img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            border: 1px solid var(--border-gold);
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .modal-hint {
+            font-size: 13px;
+            color: var(--ink-charcoal);
+            background-color: var(--bg-ivory);
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .toast {
+            display: none;
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 110;
+            background-color: var(--ink-obsidian);
+            color: #FFFFFF;
+            border: 1px solid var(--gold-bright);
+            padding: 13px 18px;
+            border-radius: 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12.5px;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.is-shown {
+            display: inline-flex;
+        }
+
+        .highlight-pulse {
+            animation: goldPulse 1.4s ease;
+        }
+
+        @keyframes goldPulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 90, 0.7); }
+            70% { box-shadow: 0 0 0 18px rgba(212, 175, 90, 0); }
+            100% { box-shadow: var(--shadow-vip); }
         }
     </style>
 </head>
-<body class="font-sans selection:bg-gold selection:text-white">
+<body>
 
-    <!-- Shared SVG Gradient Definitions for the Exact 5-Petal Brushed Gold Lotus -->
-    <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <!-- Shared Metallic Gold Gradient Definitions for the 5-Petal Lotus Emblem -->
+    <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true">
         <defs>
-            <!-- Left Facet Light Champagne Gold -->
-            <linearGradient id="goldPetalLight" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#FCE79C"/>
-                <stop offset="55%" stop-color="#DFB14B"/>
-                <stop offset="100%" stop-color="#B8872C"/>
+            <linearGradient id="bharatGoldLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F7E199"/>
+                <stop offset="52%" stop-color="#D4AF5A"/>
+                <stop offset="100%" stop-color="#9C7528"/>
             </linearGradient>
-            <!-- Right Facet Rich Antique Gold -->
-            <linearGradient id="goldPetalDark" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#D7A742"/>
-                <stop offset="60%" stop-color="#AA7B25"/>
-                <stop offset="100%" stop-color="#875D16"/>
+            <linearGradient id="bharatGoldShade" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#DFBC68"/>
+                <stop offset="55%" stop-color="#B68C38"/>
+                <stop offset="100%" stop-color="#87611B"/>
             </linearGradient>
-            <!-- Subtle Realistic Drop Shadow for the 5-Petal Lotus -->
-            <filter id="lotusDropShadow" x="-20%" y="-20%" width="140%" height="145%">
-                <feDropShadow dx="1" dy="4" stdDeviation="2.6" flood-color="#181716" flood-opacity="0.22"/>
-            </filter>
         </defs>
     </svg>
 
-    <!-- Top Sovereign Corporate Verification Strip -->
-    <div class="bg-charcoal text-ivory py-2.5 px-4 text-xs border-b border-gold/30">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 text-center">
-            <div class="flex items-center justify-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span class="font-medium tracking-wide text-ivory/95">Verified Global Enterprise • International Standards</span>
+    <!-- 1. TOP EXECUTIVE VERIFICATION BAR -->
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <div class="top-status">
+                <span class="status-dot"></span>
+                <span>Verified Global Enterprise • International Standards</span>
             </div>
-            <div class="font-mono text-[11px] sm:text-xs text-[#F3D98B] tracking-wider">
+            <div class="top-credentials">
                 GSTIN: 09BHCPT1362G1ZA • Founder &amp; CEO: Sameer Khan
             </div>
         </div>
     </div>
 
-    <!-- 1. Sticky Glassmorphic Ivory Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-hairline">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between py-3 sm:py-3.5">
-                <!-- EXACT BRAND LOGO LOCKUP (Top 5-Petal Lotus -> 'Bharat' -> 'NXT', NO city/country) -->
-                <a href="#" class="inline-flex flex-col items-center group focus:outline-none" aria-label="Bharat NXT Home">
-                    <!-- 5-Petal Brushed Gold Lotus Icon -->
-                    <svg class="w-11 h-7 sm:w-12 sm:h-7 mb-0.5 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 68" fill="none" xmlns="http://www.w3.org/2000/svg" filter="url(#lotusDropShadow)">
-                        <!-- Outer Left Petal (-54 deg) -->
+    <!-- 2. STICKY NAVIGATION HEADER -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-row">
+                <!-- Exact 5-Petal Gold Lotus + 'Bharat' + 'NXT' Logo Lockup (NO city/country) -->
+                <a href="#" class="brand-lockup" aria-label="Bharat NXT Home">
+                    <svg class="brand-lotus" width="46" height="26" viewBox="0 0 120 68" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <g transform="translate(60, 62) rotate(-54)">
-                            <path d="M0,0 C-9,-14 -9,-32 0,-44 C0,-28 0,-12 0,0 Z" fill="url(#goldPetalLight)"/>
-                            <path d="M0,0 C9,-14 9,-32 0,-44 C0,-28 0,-12 0,0 Z" fill="url(#goldPetalDark)"/>
+                            <path d="M0,0 C-9,-14 -9,-32 0,-44 Z" fill="url(#bharatGoldLight)"/>
+                            <path d="M0,0 C9,-14 9,-32 0,-44 Z" fill="url(#bharatGoldShade)"/>
                         </g>
-                        <!-- Inner Left Petal (-27 deg) -->
                         <g transform="translate(60, 62) rotate(-27)">
-                            <path d="M0,0 C-10,-16 -10,-38 0,-52 C0,-34 0,-15 0,0 Z" fill="url(#goldPetalLight)"/>
-                            <path d="M0,0 C10,-16 10,-38 0,-52 C0,-34 0,-15 0,0 Z" fill="url(#goldPetalDark)"/>
+                            <path d="M0,0 C-10,-16 -10,-38 0,-52 Z" fill="url(#bharatGoldLight)"/>
+                            <path d="M0,0 C10,-16 10,-38 0,-52 Z" fill="url(#bharatGoldShade)"/>
                         </g>
-                        <!-- Center Tall Vertical Petal (0 deg) -->
                         <g transform="translate(60, 62)">
-                            <path d="M0,0 C-11,-18 -11,-44 0,-58 C0,-38 0,-18 0,0 Z" fill="url(#goldPetalLight)"/>
-                            <path d="M0,0 C11,-18 11,-44 0,-58 C0,-38 0,-18 0,0 Z" fill="url(#goldPetalDark)"/>
+                            <path d="M0,0 C-11,-18 -11,-44 0,-58 Z" fill="url(#bharatGoldLight)"/>
+                            <path d="M0,0 C11,-18 11,-44 0,-58 Z" fill="url(#bharatGoldShade)"/>
                         </g>
-                        <!-- Inner Right Petal (+27 deg) -->
                         <g transform="translate(60, 62) rotate(27)">
-                            <path d="M0,0 C-10,-16 -10,-38 0,-52 C0,-34 0,-15 0,0 Z" fill="url(#goldPetalLight)"/>
-                            <path d="M0,0 C10,-16 10,-38 0,-52 C0,-34 0,-15 0,0 Z" fill="url(#goldPetalDark)"/>
+                            <path d="M0,0 C-10,-16 -10,-38 0,-52 Z" fill="url(#bharatGoldLight)"/>
+                            <path d="M0,0 C10,-16 10,-38 0,-52 Z" fill="url(#bharatGoldShade)"/>
                         </g>
-                        <!-- Outer Right Petal (+54 deg) -->
                         <g transform="translate(60, 62) rotate(54)">
-                            <path d="M0,0 C-9,-14 -9,-32 0,-44 C0,-28 0,-12 0,0 Z" fill="url(#goldPetalLight)"/>
-                            <path d="M0,0 C9,-14 9,-32 0,-44 C0,-28 0,-12 0,0 Z" fill="url(#goldPetalDark)"/>
+                            <path d="M0,0 C-9,-14 -9,-32 0,-44 Z" fill="url(#bharatGoldLight)"/>
+                            <path d="M0,0 C9,-14 9,-32 0,-44 Z" fill="url(#bharatGoldShade)"/>
                         </g>
                     </svg>
-                    <!-- 'Bharat' in Bold Classic Serif -->
-                    <span class="font-playfair font-bold text-xl sm:text-2xl leading-none tracking-tight text-charcoal logo-wordmark-shadow">
-                        Bharat
-                    </span>
-                    <!-- 'NXT' in Clean Geometric Gold Sans -->
-                    <span class="font-montserrat font-medium text-[10px] sm:text-[11px] leading-none tracking-[0.32em] text-gold mt-1 pl-[0.32em] logo-submark-shadow">
-                        NXT
-                    </span>
+                    <span class="brand-wordmark" style="font-size: 24px;">Bharat</span>
+                    <span class="brand-submark" style="font-size: 10px; margin-top: 3px;">NXT</span>
                 </a>
 
-                <!-- Desktop Navigation Links -->
-                <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-graphite">
-                    <a href="#ethos" class="hover:text-gold transition-colors">Brand Ethos</a>
-                    <a href="#ceo-journey" class="hover:text-gold transition-colors">CEO's Journey</a>
-                    <a href="#pillars" class="hover:text-gold transition-colors">Global Standards</a>
-                    <a href="#vip-card" class="hover:text-gold transition-colors">VIP Card</a>
-                    <a href="#offices" class="hover:text-gold transition-colors">Offices &amp; Contact</a>
+                <!-- Desktop Navigation -->
+                <nav class="nav-links" aria-label="Primary Navigation">
+                    <a href="#vision">The Vision</a>
+                    <a href="#ceo-journey">CEO Journey</a>
+                    <a href="#pillars">Brand Pillars</a>
+                    <a href="#vip-card">VIP Card</a>
+                    <a href="#offices">Offices &amp; Contact</a>
                 </nav>
 
-                <!-- Desktop Actions -->
-                <div class="hidden sm:flex items-center gap-3">
-                    <a href="#vip-card" class="px-4 py-2.5 rounded-xl bg-alabaster hover:bg-goldSoft text-charcoal border border-hairline hover:border-gold text-xs font-bold uppercase tracking-wider transition-all">
-                        VIP Card
-                    </a>
-                    <a href="https://wa.me/918218639577" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-charcoal hover:bg-gold text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all">
-                        Connect with CEO
+                <!-- Desktop Action Buttons -->
+                <div class="header-actions">
+                    <a href="#vip-card" class="btn btn-outline">VIP Card</a>
+                    <a href="https://wa.me/918218639577" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        Connect on WhatsApp
                     </a>
                 </div>
 
-                <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-alabaster border border-hairline text-charcoal hover:border-gold">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path id="menu-open-icon" stroke-linecap="round" stroke-linejoin="round
-```
+                <!-- Mobile Menu Toggle Button (Crisp Inline SVG) -->
+                <button type="button" id="mobile-menu-toggle" class="mobile-toggle" aria-label="Open Navigation Menu" aria-expanded="false">
+                    <svg id="icon-hamburger" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <svg id="icon-close" style="display:none;" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="mobile-drawer">
+            <div class="mobile-drawer-links">
+                <a href="#vision" class="drawer-link">The Vision</a>
+                <a href="#ceo-journey" class="drawer-link">CEO Journey — Sameer Khan</a>
+                <a href="#pillars" class="drawer-link">Brand Pillars</a>
+                <a href="#vip-card" class="drawer-link">Download Executive VIP Card</a>
+                <a href="#offices" class="drawer-link">Offices &amp; Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. HERO SECTION (GLOBAL PRESTIGE & BRAND RECALL) -->
+    <section id="vision" class="hero-section">
+        <div class="container">
+            <div class="hero-pill">
+                <span class="status-dot"></span>
+                <span>OFFICIAL CORPORATE FLAGSHIP • INDIA TO GLOBAL MARKETS</span>
+            </div>
+
+            <!-- Signature Hero Brand Logo Lockup (NO city/country beneath) -->
+            <div class="hero-logo-box">
+                <div class="brand-lockup">
+                    <svg class="brand-lotus" width="112" height="64" viewBox="0 0 120 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g transform="translate(60, 62) rotate(-54)">
+                            <path d="M0,0 C-9,-14 -9,-32 0,-44 Z" fill="url(#bharatGoldLight)"/>
+                            <path d="M0,0 C9,-14 9,-32 0,-44 Z" fill="url(#bharatGoldShade)"/>
+                        </g>
+                        <g transform="translate(60, 62) rotate(-27)">
+                            <path d="M0,0 C-10,-16 -10,-38 0,-52 Z" fill="url(#bharatGoldLight)"/>
+                            <path d="M0,0 C10,-16 10,-38 0,-52 Z" fill="url(#bharatGoldShade)"/>
+                        </g>
+                        <g transform="translate(60, 62)">
+                            <path d="M0,0 C-11,-18 -11,-44 0,-58 Z" fill="url(#bharatGoldLight)"/>
+                            <path d="M0,0 C11,-18 11,-44 0,-58 Z" fill="url(#bharatGoldShade)"/>
+                        </g>
+                        <g transform="translate(60, 62) rotate(27)">
+                            <path d="M0,0 C-10,-16 -10,-38 0,-52 Z" fill="url(#bharatGoldLight)"/>
+                            <path d="M0,0 C10,-16 10,-38 0,-52 Z" fill="url(#bharatGoldShade)"/>
+                        </g>
+                        <g transform="translate(60, 62) rotate(54)">
+                            <path d="M0,0 C-9,-14 -9,-32 0,-44 Z" fill="url(#bharatGoldLight)"/>
+                            <path d="M0,0 C9,-14 9,-32 0,-44 Z" fill="url(#bharatGoldShade)"/>
+                        </g>
+                    </svg>
+                    <div class="brand-wordmark" style="font-size: clamp(54px, 8vw, 78px); margin-top: 4px;">Bharat</div>
+                    <div class="brand-submark" style="font-size: clamp(18px, 2.5vw, 24px); margin-top: 10px;">NXT</div>
+                </div>
+            </div>
+
+            <h1 class="hero-title">
+                Built on Resilience. <span>Designed for the World.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                <strong>Bharat NXT</strong> is a globally oriented Indian corporate enterprise founded on uncompromising integrity, disciplined execution, and international standards—led from the front by Founder &amp; CEO <strong>Sameer Khan</strong>.
+            </p>
+
+            <div class="hero-cta-group">
+                <button type="button" id="hero-vip-btn" class="btn btn-primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Download Executive VIP Card</span>
+                </button>
+
+                <a href="https://wa.me/918218639577" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                    <span>Connect on WhatsApp</span>
+                </a>
+            </div>
+
+            <!-- 4-Column Executive Trust Strip -->
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <div class="trust-label">Legal Trade Name</div>
+                    <div class="trust-value">Bharat NXT</div>
+                </div>
+
+                <div class="trust-item">
+                    <div class="trust-label">Active GSTIN</div>
+                    <div class="trust-value-mono">
+                        <span>09BHCPT1362G1ZA</span>
+                        <button type="button" class="copy-chip" data-copy="09BHCPT1362G1ZA">Copy</button>
+                    </div>
+                </div>
+
+                <div class="trust-item">
+                    <div class="trust-label">Leadership</div>
+                    <div class="trust-value">Sameer Khan, Founder &amp; CEO</div>
+                </div>
+
+                <div class="trust-item">
+                    <div class="trust-label">Enterprise Reach</div>
+                    <div class="trust-value" style="color: var(--gold-primary);">India to Global Markets</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. THE STRUGGLE & CEO'S PATH (SAMEER KHAN) -->
+    <section id="ceo-journey" class="section section-white">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebrow">01 • Leadership &amp; Origin Story</span>
+                <h2 class="section-title">The Struggle &amp; CEO's Path</h2>
+                <p class="section-desc">
+                    Behind every trusted institution lies a founder who refused to take shortcuts—transforming ground-level challenges into timeless institutional character.
+                </p>
+            </div>
+
+            <div class="journey-layout">
+                <!-- Left: Narrative & Executive Quote -->
+                <article class="card">
+                    <div class="ceo-badge-row">
+                        <div class="ceo-monogram">SK</div>
+                        <div>
+                            <h3 class="ceo-name">Sameer Khan</h3>
+                            <div class="ceo-role">Founder &amp; Chief Executive Officer • Bharat NXT</div>
+                        </div>
+                    </div>
+
+                    <div class="narrative-text">
+                        <p>
+                            <strong>Bharat NXT</strong> was born not out of inherited privilege, but from relentless perseverance in Etawah, Uttar Pradesh. Starting from the ground up with limited resources and an unwavering vision, <strong>Sameer Khan</strong> chose the harder, principled path—mastering statutory compliance, financial discipline, and global business standards step by step.
+                        </p>
+                        <p>
+                            Every obstacle became a training ground. Rather than chasing fleeting trends, the focus remained clear: build an enterprise whose very name commands respect across borders, backed by transparent legal credentials and personal accountability.
+                        </p>
+                        <p>
+                            Today, <strong>Bharat NXT</strong> stands as a symbol of modern Indian enterprise—honoring its roots while engaging international partners with clarity, speed, and enduring trust.
+                        </p>
+                    </div>
+
+                    <div class="ceo-quote-box">
+                        <p class="ceo-quote-text">
+                            "True prestige is never claimed in words—it is earned silently through discipline, kept promises, and the courage to stand accountable when others look for shortcuts."
+                        </p>
+                        <div class="ceo-quote-author">— SAMEER KHAN, FOUNDER &amp; CEO</div>
+                    </div>
+                </article>
+
+                <!-- Right: 3 Key Milestones of Character -->
+                <div class="milestone-stack">
+                    <article class="card milestone-card">
+                        <div class="milestone-num">I</div>
+                        <div>
+                            <h4 class="milestone-title">Self-Made Discipline</h4>
+                            <p class="milestone-desc">
+                                Built from scratch through late-night study, self-reliance, and methodical execution—proving that clarity of purpose and daily persistence outweigh starting capital.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="card milestone-card">
+                        <div class="milestone-num">II</div>
+                        <div>
+                            <h4 class="milestone-title">Zero-Compromise Compliance</h4>
+                            <p class="milestone-desc">
+                                Established under verified Government of India GST registration (<strong>09BHCPT1362G1ZA</strong>) from day one, ensuring every associate interacts with a transparent, legally accountable organization.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="card milestone-card">
+                        <div class="milestone-num">III</div>
+                        <div>
+                            <h4 class="milestone-title">Global Ambition</h4>
+                            <p class="milestone-desc">
+                                Engineered for international partnerships—combining Indian work ethic with world-class communication, reliability, and long-term relationship stewardship.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. WHY BHARAT NXT STANDS APART (CORE PILLARS) -->
+    <section id="pillars" class="section section-ivory">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebrow">02 • Corporate Identity &amp; Strength</span>
+                <h2 class="section-title">Why Bharat NXT Stands Apart</h2>
+                <p class="section-desc">
+                    Four foundational pillars that define how we think, operate, and build lasting alliances across India and international markets.
+                </p>
+            </div>
+
+            <div class="pillars-grid">
+                <!-- Pillar 1 -->
+                <article class="card">
+                    <div class="pillar-top">
+                        <span class="pillar-tag">PILLAR 01</span>
+                        <div class="pillar-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <polyline points="9 12 11 14 15 10"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="pillar-title">Verified Statutory Transparency</h3>
+                    <p class="pillar-text">
+                        Operating with verified GSTIN <strong>09BHCPT1362G1ZA</strong> and documented corporate offices, Bharat NXT gives national and international associates complete confidence in our institutional legitimacy.
+                    </p>
+                </article>
+
+                <!-- Pillar 2 -->
+                <article class="card">
+                    <div class="pillar-top">
+                        <span class="pillar-tag">PILLAR 02</span>
+                        <div class="pillar-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="pillar-title">International Quality Mindset</h3>
+                    <p class="pillar-text">
+                        Every detail—from our visual identity to executive communication—is benchmarked to global corporate expectations so partners anywhere in the world feel immediately at home.
+                    </p>
+                </article>
+
+                <!-- Pillar 3 -->
+                <article class="card">
+                    <div class="pillar-top">
+                        <span class="pillar-tag">PILLAR 03</span>
+                        <div class="pillar-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="pillar-title">Enduring Brand Legacy</h3>
+                    <p class="pillar-text">
+                        Inspired by our five-petal gold lotus crest, Bharat NXT is built for decades rather than quarters—cultivating goodwill, dignity, and unmistakable brand recall.
+                    </p>
+                </article>
+
+                <!-- Pillar 4 -->
+                <article class="card">
+                    <div class="pillar-top">
+                        <span class="pillar-tag">PILLAR 04</span>
+                        <div class="pillar-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="pillar-title">Direct Executive Accountability</h3>
+                    <p class="pillar-text">
+                        Led directly by Founder &amp; CEO <strong>Sameer Khan</strong>, every strategic dialogue benefits from decisive leadership, clear answers, and personal commitment to excellence.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. INTERACTIVE DETAILING EXECUTIVE VIP CARD & 1-CLICK DOWNLOAD STUDIO -->
+    <section id="vip-card" class="section section-porcelain">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebrow">03 • Official Executive Credentials</span>
+                <h2 class="section-title">Executive VIP Card &amp; Instant Save</h2>
+                <p class="section-desc">
+                    Switch between Front and Back views below, or download the high-definition VIP Card image and phone contact directly to your device.
+                </p>
+            </div>
+
+            <div class="vip-studio-grid">
+                <!-- Left: Interactive Front/Back Luxury VIP Card -->
+                <div class="vip-card-container">
+                    <div id="vip-card-surface" class="vip-card-surface vip-front" title="Tap to switch Front / Back">
+                        <!-- FRONT FACE -->
+                        <div class="vip-front-content">
+                            <div class="vip-top-row">
+                                <!-- Exact 5-Petal Gold Lotus + Bharat NXT Logo (NO city/country) -->
+                                <div class="brand-lockup">
+                                    <svg class="brand-lotus" width="54" height="31" viewBox="0 0 120 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <g transform="translate(60, 62) rotate(-54)">
+                                            <path d="M0,0 C-9,-14 -9,-32 0,-44 Z" fill="url(#bharatGoldLight)"/>
+                                            <path d="M0,0 C9,-14 9,-32 0,-44 Z" fill="url(#bharatGoldShade)"/>
+                                        </g>
+                                        <g transform="translate(60, 62) rotate(-27)">
+                                            <path d="M0,0 C-10,-16 -10,-38 0,-52 Z" fill="url(#bharatGoldLight)"/>
+                                            <path d="M0,0 C10,-16 10,-38 0,-52 Z" fill="url(#bharatGoldShade)"/>
+                                        </g>
+                                        <g transform="translate(60, 62)">
+                                            <path d="M0,0 C-11,-18 -11,-44 0,-58 Z" fill="url(#bharatGoldLight)"/>
+                                            <path d="M0,0 C11,-18 11,-44 0,-58 Z" fill="url(#bharatGoldShade)"/>
+                                        </g>
+                                        <g transform="translate(60, 62) rotate(27)">
+                                            <path d="M0,0 C-10,-16 -10,-38 0,-52 Z" fill="url(#bharatGoldLight)"/>
+                                            <path d="M0,0 C10,-16 10,-38 0,-52 Z" fill="url(#bharatGoldShade)"/>
+                                        </g>
+                                        <g transform="translate(60, 62) rotate(54)">
+                                            <path d="M0,0 C-9,-14 -9,-32 0,-44 Z" fill="url(#bharatGoldLight)"/>
+                                            <path d="M0,0 C9,-14 9,-32 0,-44 Z" fill="url(#bharatGoldShade)"/>
+                                        </g>
+                                    </svg>
+                                    <span class="brand-wordmark" style="font-size: 28px;">Bharat</span>
+                                    <span class="brand-submark" style="font-size: 11px; margin-top: 3px;">NXT</span>
+                                </div>
+
+                                <span class="vip-pill-dark">GLOBAL ENTERPRISE</span>
+                            </div>
+
+                            <div class="vip-mid">
+                                <div class="vip-ceo-label">Founder &amp; CEO</div>
+                                <div class="vip-ceo-name">SAMEER KHAN</div>
+                                <div class="vip-gold-rule"></div>
+                            </div>
+
+                            <div class="vip-bottom-row">
+                                <div class="vip-meta">
+                                    <div><strong>GSTIN:</strong> 09BHCPT1362G1ZA</div>
+                                    <div><strong>DIRECT:</strong> +91 8218639577</div>
+                                </div>
+
+                                <!-- Crisp Inline Vector Verification Seal -->
+                                <div style="padding: 8px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(247,225,153,0.35);">
+                                    <svg width="42" height="42" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M3 3h10v10H3V3zm2 2v6h6V5H5zm2 2h2v2H7V7zm16-4h10v10H23V3zm2 2v6h6V5h-6zm2 2h2v2h-2V7zM3 23h10v10H3V23zm2 2v6h6v-6H5zm2 2h2v2H7v-2zm10-22h2v4h-2V5zm0 6h4v2h-4v-2zm-2 4h2v4h-2v-4zm4 2h4v2h-4v-2zm6 0h2v4h-2v-4zm4-2h2v6h-2v-6zM15 21h4v2h-4v-2zm6 2h2v4h-2v-4zm4 0h4v2h-4v-2zm-10 4h2v6h-2v-6zm4 2h4v2h-4v-2zm6 2h4v2h-4v-2z" fill="#F7E199"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BACK FACE -->
+                        <div class="vip-back-content">
+                            <div class="vip-top-row" style="padding-bottom: 12px; border-bottom: 1px solid var(--border-gold);">
+                                <div>
+                                    <span style="font-family:'Playfair Display',serif; font-weight:700; font-size:22px; color:var(--ink-obsidian);">Bharat</span>
+                                    <span style="font-family:'Montserrat',sans-serif; font-weight:600; font-size:12px; letter-spacing:0.28em; color:var(--gold-primary); margin-left:4px;">NXT</span>
+                                </div>
+                                <span class="vip-pill-light">OFFICIAL CREDENTIALS</span>
+                            </div>
+
+                            <div style="margin: 14px 0;">
+                                <div class="vip-address-block">
+                                    <div class="vip-address-title">WhatsApp &amp; Official Email</div>
+                                    <div class="vip-address-text" style="font-family:'JetBrains Mono',monospace; font-size:13px;">
+                                        +91 8218639577 • bharat.nxtsales@gmail.com
+                                    </div>
+                                </div>
+
+                                <div class="vip-address-block">
+                                    <div class="vip-address-title">Corporate Office I</div>
+                                    <div class="vip-address-text">
+                                        S/o ZAHEER KHAN, Kalwari, Post Jasohan, Tehsil Jaswantnagar, Etawah, Uttar Pradesh-India (206245)
+                                    </div>
+                                </div>
+
+                                <div class="vip-address-block" style="margin-bottom:0;">
+                                    <div class="vip-address-title">Corporate Office II</div>
+                                    <div class="vip-address-text">
+                                        S/o ZAHEER KHAN, Vishun bagh, Etawah, Uttar Pradesh-India (206001)
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="padding-top: 10px; border-top: 1px solid var(--border-gold); display:flex; justify-content:space-between; align-items:center; font-size:12px;">
+                                <span style="font-family:'Playfair Display',serif; font-style:italic; color:var(--gold-primary);">Built on Resilience. Designed for the World.</span>
+                                <span style="font-family:'JetBrains Mono',monospace; font-weight:700;">GST: 09BHCPT1362G1ZA</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Front / Back Toggle Controls -->
+                    <div class="vip-toggle-bar">
+                        <button type="button" id="btn-show-front" class="vip-tab-btn active">Front View</button>
+                        <button type="button" id="btn-show-back" class="vip-tab-btn">Back View (Addresses)</button>
+                    </div>
+                </div>
+
+                <!-- Right: 1-Click Download Panel -->
+                <div class="card">
+                    <h3 style="font-family:'Playfair Display',serif; font-weight:700; font-size:26px; color:var(--ink-obsidian); margin-bottom:10px;">
+                        Save Our Executive VIP Card
+                    </h3>
+                    <p style="font-size:15.5px; color:var(--ink-charcoal); line-height:1.7;">
+                        Download the high-resolution (1200×720) digital VIP card featuring our 5-petal gold crest, <strong>Sameer Khan</strong>'s executive details, GSTIN, and both corporate addresses—or save directly to your phone contacts.
+                    </p>
+
+                    <div class="download-actions">
+                        <button type="button" id="download-png-btn" class="btn btn-gold">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span>Download VIP Card (HD PNG)</span>
+                        </button>
+
+                        <button type="button" id="download-vcf-btn" class="btn btn-primary">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="8.5" cy="7" r="4"></circle>
+                                <line x1="20" y1="8" x2="20" y2="14"></line>
+                                <line x1="23" y1="11" x2="17" y2="11"></line>
+                            </svg>
+                            <span>Save Contact (.VCF)</span>
+                        </button>
+                    </div>
+
+                    <ul class="checklist">
+                        <li>✓ Instant 1200×720 HD PNG image + mobile preview</li>
+                        <li>✓ Complete vCard 3.0 with +91 8218639577 &amp; email</li>
+                        <li>✓ Includes GSTIN 09BHCPT1362G1ZA &amp; both Etawah offices</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. OFFICIAL CORPORATE OFFICES & DIRECT EXECUTIVE DESK -->
+    <section id="offices" class="section section-white">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebrow">04 • Global Presence &amp; Direct Desk</span>
+                <h2 class="section-title">Official Corporate Offices &amp; Executive Desk</h2>
+                <p class="section-desc">
+                    Connect directly with <strong>Bharat NXT</strong> leadership for international alliances, corporate correspondence, or credential verification.
+                </p>
+            </div>
+
+            <!-- Two Exact Official Addresses -->
+            <div class="offices-grid">
+                <article class="card">
+                    <div class="office-header">
+                        <span class="eyebrow" style="margin-bottom:0;">Office I</span>
+                        <button type="button" class="copy-chip" data-copy="S/o ZAHEER KHAN, Kalwari, Post Jasohan, Tehsil Jaswantnagar, Etawah, Uttar Pradesh-India (206245)">
+                            Copy Address
+                        </button>
+                    </div>
+                    <h3 class="office-title">Registered Corporate Office</h3>
+                    <p class="office-address">
+                        S/o ZAHEER KHAN, Kalwari, Post Jasohan, Tehsil Jaswantnagar, Etawah, Uttar Pradesh-India (206245)
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="office-header">
+                        <span class="eyebrow" style="margin-bottom:0;">Office II</span>
+                        <button type="button" class="copy-chip" data-copy="S/o ZAHEER KHAN, Vishun bagh, Etawah, Uttar Pradesh-India (206001)">
+                            Copy Address
+                        </button>
+                    </div>
+                    <h3 class="office-title">Executive Branch Office</h3>
+                    <p class="office-address">
+                        S/o ZAHEER KHAN, Vishun bagh, Etawah, Uttar Pradesh-India (206001)
+                    </p>
+                </article>
+            </div>
+
+            <!-- Direct WhatsApp & Official Email Cards -->
+            <div class="contact-channels">
+                <article class="card channel-card">
+                    <div class="channel-left">
+                        <div class="pillar-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="trust-label">WhatsApp Business Desk</div>
+                            <div class="channel-value">+91 8218639577</div>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <button type="button" class="copy-chip" data-copy="+91 8218639577">Copy</button>
+                        <a href="https://wa.me/918218639577" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:10px 16px; font-size:12px;">
+                            Message Now
+                        </a>
+                    </div>
+                </article>
+
+                <article class="card channel-card">
+                    <div class="channel-left">
+                        <div class="pillar-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="trust-label">Official Corporate Email</div>
+                            <div class="channel-value">bharat.nxtsales@gmail.com</div>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <button type="button" class="copy-chip" data-copy="bharat.nxtsales@gmail.com">Copy</button>
+                        <a href="mailto:bharat.nxtsales@gmail.com" class="btn btn-outline" style="padding:10px 16px; font-size:12px;">
+                            Send Email
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. EXECUTIVE FOOTER (Exact Logo Lockup, NO city/country below logo) -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-inner">
+                <a href="#" class="brand-lockup" aria-label="Bharat NXT Top">
+                    <svg class="brand-lotus" width="48" height="28" viewBox="0 0 120 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g transform="translate(60, 62) rotate(-54)">
+                            <path d="M0,0 C-9,-14 -9,-32 0,-44 Z" fill="url(#bharatGoldLight)"/>
+                            <path d="M0,0 C9,-14 9,-32 0,-44 Z" fill="url(#bharatGoldShade)"/>
+                        </g>
+                        <g transform="translate(60, 62) rotate(-27)">
+                            <path d="M0,0 C-10,-16 -10,-38 0,-52 Z" fill="url(#bharatGoldLight)"/>
+                            <path d="M0,0 C10,-16 10,-38 0,-52 Z" fill="url(#bharatGoldShade)"/>
+                        </g>
+                        <g transform="translate(60, 62)">
+                            <path d="M0,0 C-11,-18 -11,-44 0,-58 Z" fill="url(#bharatGoldLight)"/>
+                            <path d="M0,0 C11,-18 11,-44 0,-58 Z" fill="url(#bharatGoldShade)"/>
+                        </g>
+                        <g transform="translate(60, 62) rotate(27)">
+                            <path d="M0,0 C-10,-16 -10,-38 0,-52 Z" fill="url(#bharatGoldLight)"/>
+                            <path d="M0,0 C10,-16 10,-38 0,-52 Z" fill="url(#bharatGoldShade)"/>
+                        </g>
+                        <g transform="translate(60, 62) rotate(54)">
+                            <path d="M0,0 C-9,-14 -9,-32 0,-44 Z" fill="url(#bharatGoldLight)"/>
+                            <path d="M0,0 C9,-14 9,-32 0,-44 Z" fill="url(#bharatGoldShade)"/>
+                        </g>
+                    </svg>
+                    <span class="brand-wordmark" style="font-size: 24px;">Bharat</span>
+                    <span class="brand-submark" style="font-size: 10px; margin-top: 3px;">NXT</span>
+                </a>
+
+                <div class="footer-meta">
+                    <p>
+                        <strong>Founder &amp; CEO: Sameer Khan</strong> &nbsp;•&nbsp;
+                        <span style="font-family:'JetBrains Mono',monospace; font-weight:700;">GSTIN: 09BHCPT1362G1ZA</span>
+                    </p>
+                    <p>© <span id="footer-year">2026</span> Bharat NXT. All Rights Reserved Worldwide.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- VIP Card Generated HD Preview Modal (Ensures effortless mobile save) -->
+    <div id="vip-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="vip-modal-title">
+        <div class="modal-box">
+            <div class="modal-top">
+                <h3 id="vip-modal-title" class="modal-title">Bharat NXT — Executive VIP Card</h3>
+                <button type="button" id="close-modal-btn" class="copy-chip" style="padding:8px 12px; font-size:12px;">Close ✕</button>
+            </div>
+            <img id="vip-preview-img" class="modal-preview-img" alt="Bharat NXT Executive VIP Card — Sameer Khan">
+            <div class="modal-hint">
+                <strong>Saved to your downloads!</strong> On mobile phones, you can also press and hold the VIP Card image above and tap <em>"Download image"</em> or <em>"Save to Photos"</em>.
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a id="modal-direct-download" download="Bharat-NXT-Sameer-Khan-VIP-Card.png" class="btn btn-gold" style="flex:1;">
+                    Download PNG Again
+                </a>
+                <button type="button" id="modal-done-btn" class="btn btn-primary" style="flex:1;">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Non-Intrusive Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="toast-text">Copied</span>
+    </div>
+
+    <!-- Offscreen High-Resolution Canvas (1200x720) for HD PNG VIP Card -->
+    <canvas id="vip-export-canvas" width="1200" height="720" style="display:none;"></canvas>
+
+    <script>
+        (function () {
+            "use strict";
+
+            var BRAND_DATA = {
+                brandName: "Bharat NXT",
+                ceoName: "SAMEER KHAN",
+                ceoTitle: "FOUNDER & CEO",
+                gstin: "09BHCPT1362G1ZA",
+                phoneDisplay: "+91 8218639577",
+                phoneRaw: "+918218639577",
+                email: "bharat.nxtsales@gmail.com",
+                office1: "S/o ZAHEER KHAN, Kalwari, Post Jasohan, Tehsil Jaswantnagar, Etawah, Uttar Pradesh-India (206245)",
+                office2: "S/o ZAHEER KHAN, Vishun bagh, Etawah, Uttar Pradesh-India (206001)"
+            };
+
+            // Dynamic Footer Year
+            var yearEl = document.getElementById("footer-year");
+            if (yearEl) {
+                yearEl.textContent = String(new Date().getFullYear());
+            }
+
+            // Toast Helper
+            var toastTimer = null;
+            function showToast(message) {
+                var toast = document.getElementById("toast");
+                var textEl = document.getElementById("toast-text");
+                if (!toast || !textEl) return;
+                textEl.textContent = message;
+                toast.classList.add("is-shown");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toast.classList.remove("is-shown");
+                }, 3000);
+            }
+
+            // Reliable Clipboard Copy Helper
+            function copyToClipboard(text) {
+                var textarea = document.createElement("textarea");
+                textarea.value = text;
+                textarea.setAttribute("readonly", "");
+                textarea.style.position = "fixed";
+                textarea.style.opacity = "0";
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand("copy");
+                    showToast("Copied: " + text);
+                } catch (err) {
+                    showToast("Selected: " + text);
+                }
+                document.body.removeChild(textarea);
+            }
+
+            // Bind all Copy Buttons
+            var copyButtons = document.querySelectorAll("[data-copy]");
+            for (var i = 0; i < copyButtons.length; i++) {
+                copyButtons[i].addEventListener("click", function () {
+                    var val = this.getAttribute("data-copy");
+                    if (val) copyToClipboard(val);
+                });
+            }
+
+            // Mobile Hamburger Drawer
+            var menuToggle = document.getElementById("mobile-menu-toggle");
+            var mobileDrawer = document.getElementById("mobile-drawer");
+            var iconHamburger = document.getElementById("icon-hamburger");
+            var iconClose = document.getElementById("icon-close");
+
+            function setDrawerState(open) {
+                if (!mobileDrawer || !menuToggle) return;
+                if (open) {
+                    mobileDrawer.classList.add("is-open");
+                    menuToggle.setAttribute("aria-expanded", "true");
+                    if (iconHamburger) iconHamburger.style.display = "none";
+                    if (iconClose) iconClose.style.display = "block";
+                } else {
+                    mobileDrawer.classList.remove("is-open");
+                    menuToggle.setAttribute("aria-expanded", "false");
+                    if (iconHamburger) iconHamburger.style.display = "block";
+                    if (iconClose) iconClose.style.display = "none";
+                }
+            }
+
+            if (menuToggle) {
+                menuToggle.addEventListener("click", function () {
+                    var isOpen = mobileDrawer.classList.contains("is-open");
+                    setDrawerState(!isOpen);
+                });
+            }
+
+            var drawerLinks = document.querySelectorAll(".drawer-link");
+            for (var j = 0; j < drawerLinks.length; j++) {
+                drawerLinks[j].addEventListener("click", function () {
+                    setDrawerState(false);
+                });
+            }
+
+            // Hero "Download Executive VIP Card" Smooth Scroll + Highlight
+            var heroVipBtn = document.getElementById("hero-vip-btn");
+            var vipSection = document.getElementById("vip-card");
+            var vipCardSurface = document.getElementById("vip-card-surface");
+
+            if (heroVipBtn && vipSection) {
+                heroVipBtn.addEventListener("click", function () {
+                    vipSection.scrollIntoView({ behavior: "smooth" });
+                    if (vipCardSurface) {
+                        vipCardSurface.classList.remove("highlight-pulse");
+                        void vipCardSurface.offsetWidth;
+                        vipCardSurface.classList.add("highlight-pulse");
+                    }
+                });
+            }
+
+            // VIP Card Front / Back Toggle
+            var btnShowFront = document.getElementById("btn-show-front");
+            var btnShowBack = document.getElementById("btn-show-back");
+
+            function showVipSide(side) {
+                if (!vipCardSurface) return;
+                if (side === "back") {
+                    vipCardSurface.classList.add("show-back");
+                    if (btnShowBack) btnShowBack.classList.add("active");
+                    if (btnShowFront) btnShowFront.classList.remove("active");
+                } else {
+                    vipCardSurface.classList.remove("show-back");
+                    if (btnShowFront) btnShowFront.classList.add("active");
+                    if (btnShowBack) btnShowBack.classList.remove("active");
+                }
+            }
+
+            if (btnShowFront) {
+                btnShowFront.addEventListener("click", function () { showVipSide("front"); });
+            }
+            if (btnShowBack) {
+                btnShowBack.addEventListener("click", function () { showVipSide("back"); });
+            }
+            if (vipCardSurface) {
+                vipCardSurface.addEventListener("click", function () {
+                    var isBack = vipCardSurface.classList.contains("show-back");
+                    showVipSide(isBack ? "front" : "back");
+                });
+            }
+
+            // Draw Metallic Gold 5-Petal Lotus on HTML5 Canvas
+            function drawMetallicPetal(ctx, cx, cy, angleDeg, length, halfWidth) {
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate((angleDeg * Math.PI) / 180);
+
+                ctx.shadowColor = "rgba(0, 0, 0, 0.35)";
+                ctx.shadowBlur = 8;
+                ctx.shadowOffsetY = 4;
+
+                var leftGrad = ctx.createLinearGradient(-halfWidth, -length, 0, 0);
+                leftGrad.addColorStop(0, "#F7E199");
+                leftGrad.addColorStop(0.55, "#D4AF5A");
+                leftGrad.addColorStop(1, "#9C7528");
+
+                ctx.fillStyle = leftGrad;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(-halfWidth, -length * 0.32, -halfWidth, -length * 0.72, 0, -length);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.shadowColor = "transparent";
+
+                var rightGrad = ctx.createLinearGradient(0, -length, halfWidth, 0);
+                rightGrad.addColorStop(0, "#DFBC68");
+                rightGrad.addColorStop(0.6, "#B68C38");
+                rightGrad.addColorStop(1, "#87611B");
+
+                ctx.fillStyle = rightGrad;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(halfWidth, -length * 0.32, halfWidth, -length * 0.72, 0, -length);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            // Render 1200x720 HD VIP Card PNG, Trigger Download, and Open Preview Modal
+            function generateAndDownloadVipPng() {
+                var canvas = document.getElementById("vip-export-canvas");
+                if (!canvas) return;
+                var ctx = canvas.getContext("2d");
+                var W = canvas.width;
+                var H = canvas.height;
+
+                // 1. Deep Obsidian Luxury Background
+                var bgGrad = ctx.createLinearGradient(0, 0, W, H);
+                bgGrad.addColorStop(0, "#1E1C1A");
+                bgGrad.addColorStop(0.55, "#141312");
+                bgGrad.addColorStop(1, "#241F18");
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, W, H);
+
+                // 2. Royal Gold Double Frame
+                ctx.strokeStyle = "#D4AF5A";
+                ctx.lineWidth = 5;
+                ctx.strokeRect(26, 26, W - 52, H - 52);
+
+                ctx.strokeStyle = "rgba(247, 225, 153, 0.28)";
+                ctx.lineWidth = 1.5;
+                ctx.strokeRect(42, 42, W - 84, H - 84);
+
+                // 3. Exact 5-Petal Gold Lotus Emblem (Top Left)
+                var logoCenterX = 165;
+                var lotusBaseY = 128;
+                drawMetallicPetal(ctx, logoCenterX, lotusBaseY, -54, 48, 10);
+                drawMetallicPetal(ctx, logoCenterX, lotusBaseY, -27, 57, 11);
+                drawMetallicPetal(ctx, logoCenterX, lotusBaseY, 0, 64, 12);
+                drawMetallicPetal(ctx, logoCenterX, lotusBaseY, 27, 57, 11);
+                drawMetallicPetal(ctx, logoCenterX, lotusBaseY, 54, 48, 10);
+
+                // 'Bharat' Serif Wordmark (NO city/country below)
+                ctx.save();
+                ctx.textAlign = "center";
+                ctx.fillStyle = "#FFFFFF";
+                ctx.font = "bold 46px 'Playfair Display', Georgia, serif";
+                ctx.fillText("Bharat", logoCenterX, 174);
+
+                // 'NXT' Wide Gold Submark
+                ctx.fillStyle = "#F7E199";
+                ctx.font = "600 18px 'Montserrat', sans-serif";
+                ctx.fillText("N X T", logoCenterX, 200);
+                ctx.restore();
+
+                // 4. Top-Right Global Enterprise Badge
+                ctx.strokeStyle = "rgba(247, 225, 153, 0.55)";
+                ctx.lineWidth = 1.5;
+                ctx.strokeRect(865, 76, 255, 42);
+                ctx.fillStyle = "rgba(247, 225, 153, 0.12)";
+                ctx.fillRect(865, 76, 255, 42);
+                ctx.fillStyle = "#F7E199";
+                ctx.font = "bold 15px monospace";
+                ctx.fillText("GLOBAL ENTERPRISE", 904, 103);
+
+                // 5. Founder & CEO Title + Name
+                ctx.fillStyle = "#F7E199";
+                ctx.font = "bold 18px monospace";
+                ctx.fillText("FOUNDER & CEO", 82, 268);
+
+                ctx.fillStyle = "#FFFFFF";
+                ctx.font = "bold 62px 'Playfair Display', Georgia, serif";
+                ctx.fillText("SAMEER KHAN", 82, 334);
+
+                // Gold Accent Divider
+                var ruleGrad = ctx.createLinearGradient(82, 0, 260, 0);
+                ruleGrad.addColorStop(0, "#F7E199");
+                ruleGrad.addColorStop(1, "#9C7528");
+                ctx.fillStyle = ruleGrad;
+                ctx.fillRect(82, 354, 160, 4);
+
+                // 6. GSTIN, WhatsApp, and Email
+                ctx.fillStyle = "#F7E199";
+                ctx.font = "bold 22px monospace";
+                ctx.fillText("GSTIN: " + BRAND_DATA.gstin, 82, 408);
+
+                ctx.fillStyle = "#FAF7F0";
+                ctx.font = "600 20px monospace";
+                ctx.fillText("WhatsApp: " + BRAND_DATA.phoneDisplay + "   |   Email: " + BRAND_DATA.email, 82, 448);
+
+                // Subtle Gold Hairline
+                ctx.strokeStyle = "rgba(212, 175, 90, 0.32)";
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(82, 478);
+                ctx.lineTo(W - 82, 478);
+                ctx.stroke();
+
+                // 7. Both Corporate Offices
+                ctx.fillStyle = "#D4AF5A";
+                ctx.font = "bold 15px monospace";
+                ctx.fillText("OFFICE I:", 82, 514);
+                ctx.fillStyle = "#EAE4D7";
+                ctx.font = "500 18px sans-serif";
+                ctx.fillText(BRAND_DATA.office1, 82, 540);
+
+                ctx.fillStyle = "#D4AF5A";
+                ctx.font = "bold 15px monospace";
+                ctx.fillText("OFFICE II:", 82, 584);
+                ctx.fillStyle = "#EAE4D7";
+                ctx.font = "500 18px sans-serif";
+                ctx.fillText(BRAND_DATA.office2, 82, 610);
+
+                // Bottom Motto
+                ctx.fillStyle = "#C6B692";
+                ctx.font = "italic 19px Georgia, serif";
+                ctx.fillText("Built on Resilience. Designed for the World.", 82, 658);
+
+                var dataUrl = canvas.toDataURL("image/png");
+
+                // Trigger Automatic PNG Download
+                var downloadLink = document.createElement("a");
+                downloadLink.download = "Bharat-NXT-Sameer-Khan-VIP-Card.png";
+                downloadLink.href = dataUrl;
+                document.body.appendChild(downloadLink);
+                downloadLink.click();
+                document.body.removeChild(downloadLink);
+
+                // Open Clean Preview Modal so mobile users can also long-press save
+                var modal = document.getElementById("vip-modal");
+                var previewImg = document.getElementById("vip-preview-img");
+                var modalDownload = document.getElementById("modal-direct-download");
+                if (previewImg) previewImg.src = dataUrl;
+                if (modalDownload) modalDownload.href = dataUrl;
+                if (modal) modal.classList.add("is-open");
+
+                showToast("VIP Card (HD PNG) Ready!");
+            }
+
+            // Generate & Download vCard 3.0 (.VCF)
+            function generateAndDownloadVcf() {
+                var vcfLines = [
+                    "BEGIN:VCARD",
+                    "VERSION:3.0",
+                    "N:Khan;Sameer;;;",
+                    "FN:Sameer Khan — Bharat NXT",
+                    "ORG:Bharat NXT",
+                    "TITLE:Founder & CEO",
+                    "TEL;TYPE=CELL,VOICE,WHATSAPP:" + BRAND_DATA.phoneRaw,
+                    "EMAIL;TYPE=PREF,INTERNET:" + BRAND_DATA.email,
+                    "ADR;TYPE=WORK:;;" + BRAND_DATA.office1 + ";Etawah;Uttar Pradesh;206245;India",
+                    "ADR;TYPE=HOME:;;" + BRAND_DATA.office2 + ";Etawah;Uttar Pradesh;206001;India",
+                    "NOTE:GSTIN: " + BRAND_DATA.gstin + " | Bharat NXT Global Enterprise",
+                    "END:VCARD"
+                ].join("\r\n");
+
+                var blob = new Blob([vcfLines], { type: "text/vcard;charset=utf-8" });
+                var url = URL.createObjectURL(blob);
+                var link = document.createElement("a");
+                link.href = url;
+                link.download = "Sameer-Khan-Bharat-NXT.vcf";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(function () {
+                    URL.revokeObjectURL(url);
+                }, 1500);
+
+                showToast("Contact (.VCF) Downloaded!");
+            }
+
+            var downloadPngBtn = document.getElementById("download-png-btn");
+            var downloadVcfBtn = document.getElementById("download-vcf-btn");
+            if (downloadPngBtn) {
+                downloadPngBtn.addEventListener("click", generateAndDownloadVipPng);
+            }
+            if (downloadVcfBtn) {
+                downloadVcfBtn.addEventListener("click", generateAndDownloadVcf);
+            }
+
+            // Modal Close Handlers
+            var vipModal = document.getElementById("vip-modal");
+            var closeModalBtn = document.getElementById("close-modal-btn");
+            var modalDoneBtn = document.getElementById("modal-done-btn");
+
+            function closeVipModal() {
+                if (vipModal) vipModal.classList.remove("is-open");
+            }
+
+            if (closeModalBtn) closeModalBtn.addEventListener("click", closeVipModal);
+            if (modalDoneBtn) modalDoneBtn.addEventListener("click", closeVipModal);
+            if (vipModal) {
+                vipModal.addEventListener("click", function (e) {
+                    if (e.target === vipModal) closeVipModal();
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
